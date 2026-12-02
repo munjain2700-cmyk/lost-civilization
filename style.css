@@ -1,0 +1,1429 @@
+
+/* =====================================================
+   LOST CIVILIZATIONS
+   MAYA & INCA HISTORY WEBSITE
+
+   파일명: style.css
+   역할: 웹사이트 전체 디자인 담당
+
+   색상, 글꼴, 이미지, 크기 등을 이 파일에서 수정 가능
+===================================================== */
+
+
+/* =====================================================
+   1. 기본 설정 및 색상 변수
+===================================================== */
+
+/* 수정할 부분: 웹사이트 전체 색상 설정 */
+:root {
+
+    /* 전체 배경 색상 - 짙은 정글 그린 */
+    --forest: #171C17;
+
+    /* 조금 밝은 정글 그린 */
+    --forest-soft: #20291F;
+
+    /* 콘텐츠 배경 - 다크 브라운 */
+    --brown: #29231D;
+
+    /* 밝은 브라운 */
+    --brown-light: #342B22;
+
+    /* 강조 색상 - 앤티크 골드 */
+    --gold: #C49A50;
+
+    /* 밝은 골드 */
+    --gold-light: #DFBD7A;
+
+    /* 본문 글자 색상 - 양피지 */
+    --parchment: #D5C6A5;
+
+    /* 보조 글자 색상 */
+    --muted: #A99D83;
+
+    /* 테두리 색상 */
+    --line: rgba(196, 154, 80, 0.42);
+
+    /* 제목 폰트 */
+    --serif: "Cinzel", "Noto Serif KR", serif;
+
+    /* 본문 폰트 */
+    --sans: "Noto Sans KR", sans-serif;
+
+    /* 그림자 효과 */
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* 모든 요소의 크기 계산 방식 */
+* {
+    box-sizing: border-box;
+}
+
+
+/* 페이지 전체 스크롤 설정 */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+}
+
+
+/* 웹사이트 기본 디자인 */
+body {
+
+    margin: 0;
+
+    /* 전체 배경색 */
+    background: var(--forest);
+
+    /* 기본 글자색 */
+    color: var(--parchment);
+
+    /* 본문 폰트 */
+    font-family: var(--sans);
+
+    /* 본문 줄 간격 */
+    line-height: 1.8;
+
+    /* 가로 넘침 방지 */
+    overflow-x: hidden;
+
+}
+
+
+/* 링크 기본 설정 */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* 이미지 기본 설정 */
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+/* 버튼 기본 폰트 */
+button {
+    font: inherit;
+}
+
+
+/* =====================================================
+   2. 공통 디자인 요소
+===================================================== */
+
+
+/* 작은 영문 제목 */
+.eyebrow {
+
+    color: var(--gold);
+
+    font: 600 0.72rem var(--serif);
+
+    letter-spacing: 0.28em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* 각 섹션의 큰 제목 */
+.section-heading {
+
+    margin: 12px 0 18px;
+
+    color: #EEE2C6;
+
+    font: 500 clamp(2rem, 4vw, 3.5rem)/1.2 var(--serif);
+
+    letter-spacing: 0.06em;
+
+}
+
+
+/* 섹션 설명 문구 */
+.section-intro {
+
+    max-width: 680px;
+
+    color: var(--muted);
+
+    margin: 0;
+
+}
+
+
+/* 콘텐츠 전체 너비 */
+.container {
+
+    width: min(1160px, calc(100% - 48px));
+
+    margin-inline: auto;
+
+}
+
+
+/* 골드색 구분선 */
+.gold-rule {
+
+    width: 72px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 24px 0;
+
+}
+
+
+/* =====================================================
+   3. HEADER - 상단 메뉴
+===================================================== */
+
+
+/* 상단 메뉴 전체 */
+.site-header {
+
+    position: fixed;
+
+    inset: 0 0 auto;
+
+    z-index: 20;
+
+    height: 78px;
+
+    display: flex;
+
+    align-items: center;
+
+    /* 반투명 배경 */
+    background: rgba(19, 24, 19, 0.84);
+
+    border-bottom: 1px solid rgba(196, 154, 80, 0.2);
+
+    /* 유리처럼 흐릿한 효과 */
+    backdrop-filter: blur(12px);
+
+}
+
+
+/* 메뉴 내부 정렬 */
+.nav-wrap {
+
+    width: min(1280px, calc(100% - 48px));
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+/* 웹사이트 로고 */
+.brand {
+
+    color: var(--gold-light);
+
+    font: 600 0.92rem var(--serif);
+
+    letter-spacing: 0.16em;
+
+}
+
+
+/* 메뉴 항목 정렬 */
+.nav-links {
+
+    display: flex;
+
+    gap: clamp(18px, 3vw, 38px);
+
+    align-items: center;
+
+}
+
+
+/* 메뉴 글자 */
+.nav-links a {
+
+    color: #D0C3A7;
+
+    font-size: 0.78rem;
+
+    letter-spacing: 0.08em;
+
+    transition: color 0.25s;
+
+}
+
+
+/* 메뉴에 마우스를 올렸을 때 */
+.nav-links a:hover {
+
+    color: var(--gold-light);
+
+}
+
+
+/* 모바일 메뉴 버튼 */
+.menu-toggle {
+
+    display: none;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+
+    color: var(--gold);
+
+    padding: 7px 11px;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   4. HERO SECTION - 메인 화면
+===================================================== */
+
+
+/* 메인 화면 전체 */
+.hero {
+
+    min-height: 100svh;
+
+    display: grid;
+
+    place-items: center;
+
+    position: relative;
+
+    isolation: isolate;
+
+    text-align: center;
+
+    padding: 120px 24px 80px;
+
+    /* 수정할 부분:
+       메인 배경 이미지 주소 변경 가능
+       다른 고대 유적 사진 URL을 넣으면 됨 */
+
+    background:
+        #20271F
+        url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2200&q=85")
+        center 48% / cover no-repeat;
+
+}
+
+
+/* 메인 이미지 위에 어두운 오버레이 적용 */
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    /* 수정할 부분:
+       숫자가 클수록 이미지가 어두워짐 */
+
+    background: linear-gradient(
+        180deg,
+        rgba(12, 17, 13, 0.55),
+        rgba(12, 17, 13, 0.78) 58%,
+        var(--forest) 100%
+    );
+
+}
+
+
+/* 메인 콘텐츠 */
+.hero-content {
+
+    max-width: 980px;
+
+    animation: rise 0.9s ease both;
+
+}
+
+
+/* 메인 영문 작은 제목 */
+.hero-kicker {
+
+    color: var(--gold-light);
+
+    font: 500 0.76rem var(--serif);
+
+    letter-spacing: 0.42em;
+
+}
+
+
+/* 메인 대형 제목 */
+.hero h1 {
+
+    margin: 22px 0 12px;
+
+    color: #F0E4C9;
+
+    /* 화면 크기에 따라 제목 크기 조절 */
+    font: 500 clamp(2.8rem, 8.5vw, 7.3rem)/1.08 var(--serif);
+
+    letter-spacing: 0.11em;
+
+    text-shadow: 0 8px 35px rgba(0, 0, 0, 0.55);
+
+}
+
+
+/* 메인 부제목 */
+.hero-subtitle {
+
+    color: #E0D2B4;
+
+    font: 400 clamp(1rem, 2vw, 1.25rem) var(--sans);
+
+    letter-spacing: 0.18em;
+
+}
+
+
+/* 메인 설명 문구 */
+.hero-description {
+
+    max-width: 570px;
+
+    margin: 22px auto 34px;
+
+    color: #C4B99F;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* EXPLORE NOW 버튼 */
+.outline-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 0 30px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold-light);
+
+    font: 600 0.72rem var(--serif);
+
+    letter-spacing: 0.2em;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* 버튼에 마우스를 올렸을 때 */
+.outline-button:hover {
+
+    background: var(--gold);
+
+    color: #1A1D16;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 28px rgba(196, 154, 80, 0.22);
+
+}
+
+
+/* 아래로 스크롤 안내 */
+.scroll-cue {
+
+    position: absolute;
+
+    bottom: 28px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #B7A982;
+
+    font: 0.62rem var(--serif);
+
+    letter-spacing: 0.25em;
+
+}
+
+
+/* 스크롤 안내 아래 세로선 */
+.scroll-cue::after {
+
+    content: "";
+
+    display: block;
+
+    width: 1px;
+
+    height: 34px;
+
+    background: var(--gold);
+
+    margin: 10px auto 0;
+
+}
+
+
+/* =====================================================
+   5. MAYA / INCA - 문명 소개 공통 디자인
+===================================================== */
+
+
+/* 문명 소개 영역 공통 */
+.civilization {
+
+    padding: 128px 0;
+
+    position: relative;
+
+}
+
+
+/* 마야 문명 배경 */
+.maya-section {
+
+    background: linear-gradient(
+        180deg,
+        var(--forest),
+        #1B241B
+    );
+
+}
+
+
+/* 잉카 문명 배경 */
+.inca-section {
+
+    background: linear-gradient(
+        180deg,
+        #24231E,
+        #29231D
+    );
+
+}
+
+
+/* 이미지와 텍스트 2단 배치 */
+.story-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.06fr 0.94fr;
+
+    gap: clamp(42px, 7vw, 100px);
+
+    align-items: center;
+
+}
+
+
+/* 잉카 문명은 좌우 반대로 배치 */
+.story-grid.reverse {
+
+    grid-template-columns: 0.94fr 1.06fr;
+
+}
+
+
+/* 잉카 이미지 위치 변경 */
+.story-grid.reverse .story-image {
+
+    order: 2;
+
+}
+
+
+/* 문명 대표 이미지 */
+.story-image {
+
+    position: relative;
+
+    min-height: 520px;
+
+}
+
+
+/* 이미지 크기 및 테두리 */
+.story-image img {
+
+    height: 520px;
+
+    border: 1px solid rgba(196, 154, 80, 0.32);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+/* 이미지 바깥 장식 테두리 */
+.story-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 18px -18px -18px 18px;
+
+    border: 1px solid var(--line);
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+/* 이미지 아래쪽 영문 설명 */
+.image-caption {
+
+    position: absolute;
+
+    bottom: 18px;
+
+    left: 18px;
+
+    z-index: 1;
+
+    padding: 8px 13px;
+
+    background: rgba(20, 23, 18, 0.82);
+
+    color: var(--gold-light);
+
+    font: 0.65rem var(--serif);
+
+    letter-spacing: 0.14em;
+
+}
+
+
+/* 문명 설명 영역 */
+.story-copy {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* 문명 설명 본문 */
+.story-copy p {
+
+    color: #C2B69B;
+
+    font-size: 0.91rem;
+
+}
+
+
+/* 문명의 특징 카드 정렬 */
+.fact-list {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 30px;
+
+}
+
+
+/* 개별 특징 카드 */
+.fact {
+
+    padding: 16px 17px;
+
+    border-left: 1px solid var(--gold);
+
+    background: rgba(255, 255, 255, 0.025);
+
+}
+
+
+/* 특징 카드의 영문 제목 */
+.fact strong {
+
+    display: block;
+
+    color: var(--gold-light);
+
+    font: 500 0.76rem var(--serif);
+
+    letter-spacing: 0.12em;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* 특징 카드의 설명 */
+.fact span {
+
+    color: #BDB198;
+
+    font-size: 0.78rem;
+
+}
+
+
+/* 문명 장식 문자 */
+.glyphs {
+
+    margin-top: 32px;
+
+    color: rgba(196, 154, 80, 0.28);
+
+    font: 2.2rem var(--serif);
+
+    letter-spacing: 0.28em;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   6. HERITAGE - 대표 유적 소개
+===================================================== */
+
+
+/* 대표 유적 섹션 */
+.sites {
+
+    padding: 72px 0 112px;
+
+    background: #1B211A;
+
+}
+
+
+/* 잉카 유적 영역 배경 */
+.inca-sites {
+
+    background: #302920;
+
+}
+
+
+/* 유적 섹션 제목 */
+.sites-heading {
+
+    text-align: center;
+
+    margin-bottom: 42px;
+
+}
+
+
+/* 유적 카드 2열 배치 */
+.site-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 24px;
+
+}
+
+
+/* 개별 유적 카드 */
+.site-card {
+
+    position: relative;
+
+    min-height: 300px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(196, 154, 80, 0.24);
+
+    background: var(--brown);
+
+}
+
+
+/* 유적 사진 */
+.site-card img {
+
+    position: absolute;
+
+    inset: 0;
+
+    height: 100%;
+
+    transition: transform 0.7s ease;
+
+}
+
+
+/* 마우스를 올리면 이미지 확대 */
+.site-card:hover img {
+
+    transform: scale(1.07);
+
+}
+
+
+/* 이미지 위에 어두운 그라데이션 */
+.site-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(12, 14, 11, 0.92),
+        rgba(12, 14, 11, 0.05) 78%
+    );
+
+}
+
+
+/* 유적 카드의 글자 영역 */
+.site-card-content {
+
+    position: absolute;
+
+    z-index: 1;
+
+    left: 28px;
+
+    right: 28px;
+
+    bottom: 23px;
+
+}
+
+
+/* 유적 이름 */
+.site-card h3 {
+
+    margin: 0 0 4px;
+
+    color: #F0E2C3;
+
+    font: 500 1.45rem var(--serif);
+
+    letter-spacing: 0.04em;
+
+}
+
+
+/* 유적 설명 */
+.site-card p {
+
+    margin: 0;
+
+    color: #D0C3A7;
+
+    font-size: 0.8rem;
+
+}
+
+
+/* =====================================================
+   7. COMPARISON - 문명 비교 카드
+===================================================== */
+
+
+/* 비교 섹션 전체 */
+.comparison {
+
+    padding: 125px 0;
+
+    background: var(--forest);
+
+}
+
+
+/* 비교 섹션 제목 */
+.comparison-header {
+
+    text-align: center;
+
+    margin-bottom: 48px;
+
+}
+
+
+/* 비교 카드 2열 배치 */
+.compare-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 26px;
+
+}
+
+
+/* 비교 카드 디자인 */
+.compare-card {
+
+    padding: 34px;
+
+    background: linear-gradient(
+        145deg,
+        #30291F,
+        #211F19
+    );
+
+    border: 1px solid rgba(196, 154, 80, 0.28);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+
+}
+
+
+/* 카드에 마우스를 올렸을 때 */
+.compare-card:hover {
+
+    transform: translateY(-9px);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* 비교 카드 제목 */
+.compare-card h3 {
+
+    color: var(--gold-light);
+
+    font: 500 1.4rem var(--serif);
+
+    letter-spacing: 0.1em;
+
+    margin: 0 0 20px;
+
+}
+
+
+/* 비교 정보 기본 설정 */
+.compare-card dl {
+
+    margin: 0;
+
+}
+
+
+/* 비교 항목 각각의 행 */
+.compare-card dl div {
+
+    display: grid;
+
+    grid-template-columns: 92px 1fr;
+
+    gap: 14px;
+
+    padding: 12px 0;
+
+    border-top: 1px solid rgba(213, 198, 165, 0.12);
+
+}
+
+
+/* 비교 항목 제목 */
+.compare-card dt {
+
+    color: var(--gold);
+
+    font-size: 0.77rem;
+
+    font-weight: 600;
+
+}
+
+
+/* 비교 항목 설명 */
+.compare-card dd {
+
+    margin: 0;
+
+    color: #C8BDA4;
+
+    font-size: 0.82rem;
+
+}
+
+
+/* =====================================================
+   8. CLOSING / FOOTER - 마무리 및 하단
+===================================================== */
+
+
+/* 마무리 영역 */
+.closing {
+
+    padding: 92px 24px;
+
+    text-align: center;
+
+    background: #211D18;
+
+    border-top: 1px solid var(--gold);
+
+}
+
+
+/* 마지막 인용문 */
+.closing blockquote {
+
+    max-width: 760px;
+
+    margin: 18px auto 0;
+
+    color: #E0D2B4;
+
+    font: 400 clamp(1.15rem, 2.6vw, 1.8rem)/1.7 "Noto Serif KR", serif;
+
+}
+
+
+/* 하단 Footer */
+footer {
+
+    padding: 28px 24px;
+
+    text-align: center;
+
+    background: #171511;
+
+    color: #8F846D;
+
+    font-size: 0.7rem;
+
+}
+
+
+/* 페이지 상단으로 이동하는 버튼 */
+.back-top {
+
+    display: inline-block;
+
+    margin-top: 26px;
+
+    color: var(--gold-light);
+
+    border: 1px solid var(--line);
+
+    padding: 9px 17px;
+
+    font: 0.65rem var(--serif);
+
+    letter-spacing: 0.14em;
+
+    transition: 0.25s;
+
+}
+
+
+/* 상단 이동 버튼 Hover 효과 */
+.back-top:hover {
+
+    background: var(--gold);
+
+    color: var(--forest);
+
+}
+
+
+/* =====================================================
+   9. ANIMATION - 등장 및 움직임 효과
+===================================================== */
+
+
+/* 스크롤 전 기본 상태 */
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(26px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+/* 화면에 들어왔을 때 나타나는 상태 */
+.reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* 메인 화면 등장 애니메이션 */
+@keyframes rise {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   10. RESPONSIVE - 태블릿 화면
+===================================================== */
+
+
+/* 화면 너비가 850px 이하일 때 */
+@media (max-width: 850px) {
+
+
+    /* 문명 소개를 1열로 변경 */
+    .story-grid,
+    .story-grid.reverse {
+
+        grid-template-columns: 1fr;
+
+        gap: 48px;
+
+    }
+
+
+    /* 잉카 이미지 순서 원래대로 변경 */
+    .story-grid.reverse .story-image {
+
+        order: 0;
+
+    }
+
+
+    /* 이미지 높이 조절 */
+    .story-image,
+    .story-image img {
+
+        min-height: 390px;
+
+        height: 390px;
+
+    }
+
+
+    /* 문명 섹션 여백 조절 */
+    .civilization {
+
+        padding: 90px 0;
+
+    }
+
+
+    /* 설명 영역 최대 너비 */
+    .story-copy {
+
+        max-width: 720px;
+
+    }
+
+}
+
+
+/* =====================================================
+   11. RESPONSIVE - 모바일 화면
+===================================================== */
+
+
+/* 화면 너비가 640px 이하일 때 */
+@media (max-width: 640px) {
+
+
+    /* 모바일 상단 메뉴 높이 */
+    .site-header {
+
+        height: 68px;
+
+    }
+
+
+    /* 메뉴 내부 여백 */
+    .nav-wrap {
+
+        width: calc(100% - 32px);
+
+    }
+
+
+    /* 모바일 로고 크기 */
+    .brand {
+
+        font-size: 0.78rem;
+
+    }
+
+
+    /* 모바일 메뉴 버튼 표시 */
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+
+    /* 모바일 메뉴 기본 상태 */
+    .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 68px;
+
+        left: 0;
+
+        right: 0;
+
+        padding: 20px 24px 24px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 16px;
+
+        background: rgba(19, 24, 19, 0.97);
+
+        border-bottom: 1px solid var(--line);
+
+    }
+
+
+    /* JavaScript로 open 클래스가 추가되면 메뉴 표시 */
+    .nav-links.open {
+
+        display: flex;
+
+    }
+
+
+    /* 모바일 메뉴 글자 */
+    .nav-links a {
+
+        font-size: 0.82rem;
+
+    }
+
+
+    /* 모바일 콘텐츠 너비 */
+    .container {
+
+        width: min(100% - 36px, 560px);
+
+    }
+
+
+    /* 모바일 메인 화면 */
+    .hero {
+
+        min-height: 92svh;
+
+        background-position: 55% center;
+
+    }
+
+
+    /* 모바일 메인 제목 자간 */
+    .hero h1 {
+
+        letter-spacing: 0.045em;
+
+    }
+
+
+    /* 모바일 부제목 자간 */
+    .hero-subtitle {
+
+        letter-spacing: 0.08em;
+
+    }
+
+
+    /* 모바일 메인 설명 */
+    .hero-description {
+
+        font-size: 0.82rem;
+
+    }
+
+
+    /* 모바일 섹션 여백 */
+    .civilization,
+    .comparison {
+
+        padding: 82px 0;
+
+    }
+
+
+    /* 모바일 이미지 높이 */
+    .story-image,
+    .story-image img {
+
+        min-height: 300px;
+
+        height: 300px;
+
+    }
+
+
+    /* 모바일 이미지 테두리 */
+    .story-image::after {
+
+        inset: 10px -10px -10px 10px;
+
+    }
+
+
+    /* 모바일 카드 1열 배치 */
+    .fact-list,
+    .site-grid,
+    .compare-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* 특징 카드 사이 간격 */
+    .fact-list {
+
+        gap: 12px;
+
+    }
+
+
+    /* 유적 이미지 카드 높이 */
+    .site-card {
+
+        min-height: 260px;
+
+    }
+
+
+    /* 비교 카드 여백 */
+    .compare-card {
+
+        padding: 25px 21px;
+
+    }
+
+
+    /* 비교 항목 너비 조정 */
+    .compare-card dl div {
+
+        grid-template-columns: 76px 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    /* 모바일 마무리 영역 */
+    .closing {
+
+        padding: 72px 20px;
+
+    }
+
+}
+
+
+/* =====================================================
+   12. 접근성 설정
+===================================================== */
+
+
+/* 사용자가 애니메이션 감소를 선호하는 경우 */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+
+    /* 등장 효과를 기다리지 않고 바로 표시 */
+    .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   CSS END
+   LOST CIVILIZATIONS
+===================================================== */
