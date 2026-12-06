@@ -1,4 +1,3 @@
-
 /* =====================================================
    LOST CIVILIZATIONS
    MAYA & INCA HISTORY WEBSITE
@@ -320,9 +319,7 @@ button {
        다른 고대 유적 사진 URL을 넣으면 됨 */
 
     background:
-        #20271F
-        url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2200&q=85")
-        center 48% / cover no-repeat;
+        #20271F url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat;
 
 }
 
@@ -341,12 +338,10 @@ button {
     /* 수정할 부분:
        숫자가 클수록 이미지가 어두워짐 */
 
-    background: linear-gradient(
-        180deg,
-        rgba(12, 17, 13, 0.55),
-        rgba(12, 17, 13, 0.78) 58%,
-        var(--forest) 100%
-    );
+    background: linear-gradient(180deg,
+            rgba(12, 17, 13, 0.55),
+            rgba(12, 17, 13, 0.78) 58%,
+            var(--forest) 100%);
 
 }
 
@@ -512,11 +507,9 @@ button {
 /* 마야 문명 배경 */
 .maya-section {
 
-    background: linear-gradient(
-        180deg,
-        var(--forest),
-        #1B241B
-    );
+    background: linear-gradient(180deg,
+            var(--forest),
+            #1B241B);
 
 }
 
@@ -524,11 +517,9 @@ button {
 /* 잉카 문명 배경 */
 .inca-section {
 
-    background: linear-gradient(
-        180deg,
-        #24231E,
-        #29231D
-    );
+    background: linear-gradient(180deg,
+            #24231E,
+            #29231D);
 
 }
 
@@ -807,11 +798,9 @@ button {
 
     inset: 0;
 
-    background: linear-gradient(
-        0deg,
-        rgba(12, 14, 11, 0.92),
-        rgba(12, 14, 11, 0.05) 78%
-    );
+    background: linear-gradient(0deg,
+            rgba(12, 14, 11, 0.92),
+            rgba(12, 14, 11, 0.05) 78%);
 
 }
 
@@ -900,11 +889,9 @@ button {
 
     padding: 34px;
 
-    background: linear-gradient(
-        145deg,
-        #30291F,
-        #211F19
-    );
+    background: linear-gradient(145deg,
+            #30291F,
+            #211F19);
 
     border: 1px solid rgba(196, 154, 80, 0.28);
 
@@ -1427,3 +1414,304 @@ footer {
    CSS END
    LOST CIVILIZATIONS
 ===================================================== */
+
+/* 잉카 대표 유적 카드 가독성 개선 */
+
+.inca-sites .site-card {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+}
+
+.inca-sites .site-card img {
+    position: relative;
+    height: 280px;
+    object-fit: cover;
+}
+
+.inca-sites .site-card::after {
+    display: none;
+}
+
+.inca-sites .site-card-content {
+    position: relative;
+    inset: auto;
+    padding: 26px;
+}
+
+.inca-sites .site-card p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+}
+
+/* 잉카 문명의 유물과 기술 소개 */
+
+.inca-technology {
+    padding: 100px 0;
+    background: #29231D;
+}
+
+.inca-technology .section-intro {
+    margin: 0 auto;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.technology-card {
+    padding: 32px;
+    background: linear-gradient(145deg,
+            #342B22,
+            #211F19);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.technology-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-light);
+}
+
+.technology-number {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.technology-card h3 {
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin: 0 0 15px;
+}
+
+.technology-card p {
+    color: var(--parchment);
+    font-size: 0.88rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 640px) {
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-card {
+        padding: 24px;
+    }
+
+    .inca-technology {
+        padding: 70px 0;
+    }
+}
+/* 유물 및 기술 소개 이미지 디자인 */
+
+.technology-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    margin-bottom: 22px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+    .technology-card img {
+        height: 190px;
+    }
+}
+
+/* 잉카 문명의 역사 연대표 */
+
+.inca-timeline {
+    padding: 100px 0;
+    background: #211F19;
+}
+
+.inca-timeline .section-intro {
+    margin: 0 auto;
+}
+
+.timeline-list {
+    max-width: 800px;
+    margin: 50px auto 0;
+    padding-left: 35px;
+    border-left: 2px solid var(--gold);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 24px 30px;
+    margin-bottom: 30px;
+    background: var(--brown);
+    border: 1px solid var(--line);
+    transition: background 0.3s ease;
+}
+
+/* 연대표의 금색 원 */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid #211F19;
+    box-sizing: border-box;
+}
+
+.timeline-item:hover {
+    background: var(--brown-light);
+}
+
+.timeline-year {
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.timeline-item h3 {
+    color: #EEE2C6;
+    margin: 8px 0 12px;
+    font-size: 1.2rem;
+}
+
+.timeline-item p {
+    color: var(--parchment);
+    font-size: 0.88rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 640px) {
+
+    .inca-timeline {
+        padding: 70px 0;
+    }
+
+    .timeline-list {
+        padding-left: 22px;
+    }
+
+    .timeline-item {
+        padding: 20px;
+    }
+
+    .timeline-item::before {
+        left: -31px;
+    }
+
+}
+
+/* 문명 비교 항목 선택 버튼 */
+
+.comparison-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 40px;
+}
+
+.compare-button {
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.compare-button:hover {
+    border-color: var(--gold);
+    background: var(--brown-light);
+}
+
+.compare-button.active {
+    background: var(--gold);
+    color: var(--forest);
+    border-color: var(--gold);
+}
+
+/* 선택되지 않은 비교 항목 숨기기 */
+.compare-card dl div[hidden] {
+    display: none;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width: 640px) {
+    .comparison-controls {
+        gap: 8px;
+    }
+
+    .compare-button {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+/* 참고문헌 및 자료 출처 */
+
+.references {
+    padding: 90px 0;
+    background: #29231D;
+    border-top: 1px solid var(--line);
+}
+
+.references .section-intro {
+    margin: 0 auto;
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.reference-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: var(--brown-light);
+}
+
+.reference-card h3 {
+    color: var(--gold-light);
+    font-family: var(--serif);
+    margin: 0 0 20px;
+}
+
+.reference-card a {
+    display: block;
+    padding: 12px 0;
+    color: var(--parchment);
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    transition: color 0.3s ease;
+}
+
+.reference-card a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .reference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .references {
+        padding: 60px 0;
+    }
+}
