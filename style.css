@@ -1661,3 +1661,57 @@ footer {
         font-size: 0.78rem;
     }
 }
+
+/* 참고문헌 및 자료 출처 */
+
+.references {
+    padding: 90px 0;
+    background: #29231D;
+    border-top: 1px solid var(--line);
+}
+
+.references .section-intro {
+    margin: 0 auto;
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+.reference-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: var(--brown-light);
+}
+
+.reference-card h3 {
+    color: var(--gold-light);
+    font-family: var(--serif);
+    margin: 0 0 20px;
+}
+
+.reference-card a {
+    display: block;
+    padding: 12px 0;
+    color: var(--parchment);
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    transition: color 0.3s ease;
+}
+
+.reference-card a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .reference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .references {
+        padding: 60px 0;
+    }
+}
